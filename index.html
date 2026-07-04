@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odilbekov Abdurahmon — Full-Stack Developer</title>
+<meta name="description" content="Odilbekov Abdurahmon — full-stack dasturchi. Veb-saytlar, mobil ilovalar, Telegram botlar va Mini Apps, startapdan mahsulotgacha to'liq sikl.">
+<meta name="theme-color" content="#07070f">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Odilbekov Abdurahmon — Full-Stack Developer">
+<meta property="og:description" content="Veb-saytlar, mobil ilovalar, Telegram botlar va Mini Apps. G'oyalarni real mahsulotga aylantiraman.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2307070f'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='26' font-weight='700' fill='url(%23g)' text-anchor='middle'%3EOA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;padding:0;background:#07070f}
+body{-webkit-font-smoothing:antialiased;overflow-x:hidden;font-family:Manrope,system-ui,sans-serif;color:#fff}
+[hidden]{display:none!important}
+
+@keyframes oaBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
+@keyframes oaDriftA{0%{transform:translate(0,0) scale(1)}50%{transform:translate(90px,70px) scale(1.15)}100%{transform:translate(0,0) scale(1)}}
+@keyframes oaDriftB{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-80px,100px) scale(1.08)}100%{transform:translate(0,0) scale(1)}}
+@keyframes oaDriftC{0%{transform:translate(0,0) scale(1)}50%{transform:translate(70px,-90px) scale(1.2)}100%{transform:translate(0,0) scale(1)}}
+@keyframes oaDot{0%,100%{opacity:.3;transform:scale(.75)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes oaFlow{0%{transform:translateX(-130%)}100%{transform:translateX(460%)}}
+
+/* background */
+.bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(90px)}
+.blob-a{top:-15vh;left:-20vw;width:min(420px,60vw);height:min(420px,60vw);background:radial-gradient(circle at 40% 40%,rgba(139,92,246,.4),transparent 65%);animation:oaDriftA 32s ease-in-out infinite}
+.blob-b{top:30%;right:-22vw;width:min(460px,65vw);height:min(460px,65vw);background:radial-gradient(circle at 60% 40%,rgba(34,211,238,.28),transparent 65%);animation:oaDriftB 40s ease-in-out infinite}
+.blob-c{bottom:-20vh;left:10%;width:min(440px,62vw);height:min(440px,62vw);background:radial-gradient(circle at 50% 50%,rgba(232,121,249,.24),transparent 65%);animation:oaDriftC 27s ease-in-out infinite}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+main{position:relative;z-index:2;width:min(480px,100%);margin:0 auto;padding:clamp(16px,3vh,28px) max(clamp(14px,4vw,20px),env(safe-area-inset-left)) calc(clamp(36px,6vh,56px) + env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column;gap:clamp(12px,2.2vw,16px)}
+
+/* language toggle */
+.lang-row{display:flex;justify-content:center}
+.lang-group{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.lang-btn{border:none;cursor:pointer;font-family:Manrope,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.08em;padding:7px 16px;border-radius:999px;background:transparent;color:rgba(255,255,255,.45);transition:background .25s,color .25s}
+.lang-btn.active{background:rgba(255,255,255,.14);color:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border:1px solid transparent;border-radius:26px;background:linear-gradient(rgba(15,15,26,.55),rgba(15,15,26,.55)) padding-box,linear-gradient(135deg,rgba(139,92,246,.5),rgba(34,211,238,.28) 45%,rgba(232,121,249,.4)) border-box;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:clamp(16px,4.5vw,24px) clamp(16px,4.5vw,24px) clamp(22px,6vw,32px)}
+.flow-line{position:absolute;top:0;left:0;right:0;height:1px;overflow:hidden}
+.flow-line>div{width:45%;height:1px;background:linear-gradient(90deg,transparent,#22d3ee,#8b5cf6,transparent);animation:oaFlow 5.5s linear infinite}
+.terminal{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(11px,3.2vw,12.5px);line-height:1.7;min-height:44px;color:rgba(255,255,255,.7);margin-bottom:clamp(14px,4vw,20px)}
+.prompt{color:#22d3ee}
+.cursor{display:inline-block;width:7px;height:13px;background:#22d3ee;vertical-align:-2px;animation:oaBlink 1s step-end infinite}
+#cur2{margin-left:2px}
+.online{color:#4ade80;font-weight:600}
+.hero-content{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;opacity:0;transform:translateY(14px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.hero-content.visible{opacity:1;transform:translateY(0)}
+h1{margin:0;font-family:Unbounded,sans-serif;font-weight:600;font-size:clamp(14px,4.4vw,20px);line-height:1.25;letter-spacing:.01em;white-space:nowrap;max-width:100%}
+.role-row{display:flex;align-items:center;gap:8px}
+.role-line-l{width:22px;height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,.7))}
+.role-line-r{width:22px;height:1px;background:linear-gradient(90deg,rgba(139,92,246,.7),transparent)}
+.role{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(9.5px,2.8vw,11px);letter-spacing:.22em;text-transform:uppercase;color:#22d3ee;white-space:nowrap}
+.tagline{margin:0;font-size:clamp(13.5px,3.9vw,15px);line-height:1.55;color:rgba(255,255,255,.62);max-width:34ch;text-wrap:pretty}
+
+/* shared glass card */
+.glass{border:1px solid rgba(255,255,255,.09);border-radius:18px;background:rgba(255,255,255,.04);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* proof strip */
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,2vw,10px)}
+.stat{padding:clamp(11px,3.2vw,15px) 6px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.stat-num{font-family:Unbounded,sans-serif;font-weight:600;font-size:clamp(15px,4.6vw,20px);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.grad-a{background-image:linear-gradient(120deg,#22d3ee,#8b5cf6)}
+.grad-b{background-image:linear-gradient(120deg,#8b5cf6,#e879f9)}
+.grad-c{background-image:linear-gradient(120deg,#e879f9,#22d3ee)}
+.stat-label{font-size:clamp(9.5px,2.8vw,11px);font-weight:500;color:rgba(255,255,255,.5);text-align:center}
+
+/* sections */
+.stack{display:flex;flex-direction:column;gap:10px}
+h2{margin:6px 4px 0;font-family:Manrope,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.42)}
+
+/* services */
+.service{padding:clamp(12px,3.5vw,15px) clamp(13px,4vw,17px);display:flex;align-items:center;gap:clamp(10px,3vw,14px)}
+.service svg{flex:none}
+.dot{width:6px;height:6px;flex:none;border-radius:50%;animation:oaDot 2.6s ease-in-out infinite}
+.dot-a{background:#22d3ee}
+.dot-b{background:#8b5cf6;animation-delay:.65s}
+.dot-c{background:#e879f9;animation-delay:1.3s}
+.dot-d{background:#22d3ee;animation-delay:1.95s}
+.svc-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.svc-name{font-size:clamp(13.5px,3.9vw,14.5px);font-weight:600}
+.svc-desc{font-size:clamp(11.5px,3.4vw,12.5px);line-height:1.45;color:rgba(255,255,255,.52)}
+
+/* contacts */
+.contact{--glow:rgba(34,211,238,.18);--edge:linear-gradient(135deg,rgba(34,211,238,.4),rgba(255,255,255,.08));text-decoration:none;color:#fff;border:1px solid transparent;border-radius:18px;background:linear-gradient(rgba(15,15,26,.5),rgba(15,15,26,.5)) padding-box,var(--edge) border-box;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:clamp(11px,3.2vw,14px) clamp(13px,4vw,17px);display:flex;align-items:center;gap:clamp(10px,3vw,14px);transition:transform .25s,box-shadow .25s}
+.contact:hover{transform:translateY(-2px);box-shadow:0 8px 28px var(--glow)}
+.contact:hover .arr{transform:translateX(5px)}
+.contact:active{transform:scale(.97)}
+.contact.ph{--glow:rgba(139,92,246,.2);--edge:linear-gradient(135deg,rgba(139,92,246,.4),rgba(255,255,255,.08))}
+.contact.em{--glow:rgba(232,121,249,.18);--edge:linear-gradient(135deg,rgba(232,121,249,.35),rgba(255,255,255,.08))}
+.contact.ig{--glow:rgba(139,92,246,.18);--edge:linear-gradient(135deg,rgba(34,211,238,.3),rgba(232,121,249,.3))}
+.badge{width:44px;height:44px;flex:none;border-radius:13px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06)}
+.contact.tg .badge{background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.22)}
+.contact.ph .badge{background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.25)}
+.contact.em .badge{background:rgba(232,121,249,.1);border-color:rgba(232,121,249,.22)}
+.ct-text{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.ct-name{font-size:clamp(13.5px,3.9vw,14.5px);font-weight:600}
+.ct-sub{font-size:clamp(11.5px,3.4vw,12.5px);color:rgba(255,255,255,.52);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arr{color:rgba(255,255,255,.45);transition:transform .25s;font-size:16px}
+
+/* footer */
+footer{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.footer-line{width:120px;height:1px;background:linear-gradient(90deg,transparent,rgba(139,92,246,.6),rgba(34,211,238,.6),transparent)}
+footer p{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:rgba(255,255,255,.22)}
+
+a:focus-visible,button:focus-visible{outline:2px solid #22d3ee;outline-offset:3px;border-radius:14px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+<noscript><style>.reveal,.hero-content{opacity:1!important;transform:none!important}.terminal{display:none}</style></noscript>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="blob blob-c"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<main>
+
+  <div class="lang-row">
+    <div class="lang-group" role="group" aria-label="Language">
+      <button type="button" id="btn-uz" class="lang-btn active" aria-pressed="true">UZ</button>
+      <button type="button" id="btn-ru" class="lang-btn" aria-pressed="false">RU</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="flow-line" aria-hidden="true"><div></div></div>
+    <div class="terminal" aria-hidden="true">
+      <div><span class="prompt">&gt;</span> <span id="term1"></span><span class="cursor" id="cur1"></span></div>
+      <div><span class="prompt">&gt;</span> <span id="term2"></span><span class="online" id="online"></span><span class="cursor" id="cur2" hidden></span></div>
+    </div>
+    <div class="hero-content" id="hero">
+      <h1 data-i18n="name">Odilbekov Abdurahmon</h1>
+      <div class="role-row">
+        <span class="role-line-l" aria-hidden="true"></span>
+        <span class="role">full-stack developer</span>
+        <span class="role-line-r" aria-hidden="true"></span>
+      </div>
+      <p class="tagline" data-i18n="tagline">G'oyalarni real mahsulotga aylantiraman.</p>
+    </div>
+  </section>
+
+  <section class="proof reveal" id="proof">
+    <div class="glass stat"><b class="stat-num grad-a" id="cy">3+</b><span class="stat-label" data-i18n="yearsLabel">yil tajriba</span></div>
+    <div class="glass stat"><b class="stat-num grad-b" id="cp">46+</b><span class="stat-label" data-i18n="projectsLabel">loyiha</span></div>
+    <div class="glass stat"><b class="stat-num grad-c" id="cs">24/7</b><span class="stat-label" data-i18n="supportLabel">qo'llab-quvvatlash</span></div>
+  </section>
+
+  <section class="stack reveal">
+    <h2 data-i18n="servicesTitle">Xizmatlar</h2>
+
+    <div class="glass service">
+      <span class="dot dot-a" aria-hidden="true"></span>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"></path></svg>
+      <div class="svc-text">
+        <span class="svc-name" data-i18n="s1n">Veb-saytlar</span>
+        <span class="svc-desc" data-i18n="s1d">Biznesingizni sotadigan zamonaviy korporativ saytlar</span>
+      </div>
+    </div>
+
+    <div class="glass service">
+      <span class="dot dot-b" aria-hidden="true"></span>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M10.5 18.5h3"></path></svg>
+      <div class="svc-text">
+        <span class="svc-name" data-i18n="s2n">Mobil ilovalar</span>
+        <span class="svc-desc" data-i18n="s2d">iOS va Android uchun tez va qulay ilovalar</span>
+      </div>
+    </div>
+
+    <div class="glass service">
+      <span class="dot dot-c" aria-hidden="true"></span>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"></rect><path d="M12 7V4"></path><circle cx="12" cy="3.5" r="1"></circle><path d="M9 13h.01M15 13h.01"></path></svg>
+      <div class="svc-text">
+        <span class="svc-name" data-i18n="s3n">Telegram botlar &amp; Mini Apps</span>
+        <span class="svc-desc" data-i18n="s3d">Auditoriyangiz yashaydigan joyda avtomatlashtirish</span>
+      </div>
+    </div>
+
+    <div class="glass service">
+      <span class="dot dot-d" aria-hidden="true"></span>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.5-2 5-2 5s3.5-.5 5-2"></path><path d="M12 15l-3-3 7.5-7.5c1.7-1.7 4-2 5.5-1.5.5 1.5.2 3.8-1.5 5.5L12 15z"></path><path d="M9 12l-4.5.5L12 15l.5 4.5"></path></svg>
+      <div class="svc-text">
+        <span class="svc-name" data-i18n="s4n">Startap → Mahsulot</span>
+        <span class="svc-desc" data-i18n="s4d">G'oyadan production-gacha to'liq sikl</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack reveal">
+    <h2 data-i18n="contactsTitle">Aloqa</h2>
+
+    <a class="contact tg" href="https://t.me/ODcoder23" target="_blank" rel="noopener">
+      <span class="badge">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.5L2.8 10.7c-.9.35-.85 1.6.07 1.88l4.63 1.42 1.73 5.5c.27.85 1.35 1.05 1.9.35l2.4-3.03 4.7 3.45c.7.5 1.68.12 1.85-.72l3-14.1c.2-1-.75-1.8-1.68-1.45z"></path><path d="M7.5 14l12-9.5"></path></svg>
+      </span>
+      <span class="ct-text">
+        <span class="ct-name">Telegram</span>
+        <span class="ct-sub">@ODcoder23</span>
+      </span>
+      <span class="arr" aria-hidden="true">→</span>
+    </a>
+
+    <a class="contact ph" href="tel:+998992523224">
+      <span class="badge">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>
+      </span>
+      <span class="ct-text">
+        <span class="ct-name" data-i18n="phoneTitle">Telefon</span>
+        <span class="ct-sub">+998 99 252 32 24</span>
+      </span>
+      <span class="arr" aria-hidden="true">→</span>
+    </a>
+
+    <a class="contact em" href="mailto:uzabdurahmon23@gmail.com">
+      <span class="badge">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e879f9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect><path d="M3 6.5l9 6.5 9-6.5"></path></svg>
+      </span>
+      <span class="ct-text">
+        <span class="ct-name">Email</span>
+        <span class="ct-sub">uzabdurahmon23@gmail.com</span>
+      </span>
+      <span class="arr" aria-hidden="true">→</span>
+    </a>
+
+    <a class="contact ig" href="https://instagram.com/ODcoder" target="_blank" rel="noopener">
+      <span class="badge">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="1" fill="rgba(255,255,255,.85)" stroke="none"></circle></svg>
+      </span>
+      <span class="ct-text">
+        <span class="ct-name">Instagram</span>
+        <span class="ct-sub" data-i18n="igSub">Kuzatib boring</span>
+      </span>
+      <span class="arr" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <footer class="reveal">
+    <div class="footer-line" aria-hidden="true"></div>
+    <p>© <span id="year">2026</span> · ODcoder</p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var YEARS = 3, PROJECTS = 46, SUPPORT = 24;
+
+  var dict = {
+    uz: {
+      name: 'Odilbekov Abdurahmon',
+      tagline: "G'oyalarni real mahsulotga aylantiraman.",
+      yearsLabel: 'yil tajriba',
+      projectsLabel: 'loyiha',
+      supportLabel: "qo'llab-quvvatlash",
+      servicesTitle: 'Xizmatlar',
+      s1n: 'Veb-saytlar', s1d: 'Biznesingizni sotadigan zamonaviy korporativ saytlar',
+      s2n: 'Mobil ilovalar', s2d: 'iOS va Android uchun tez va qulay ilovalar',
+      s3n: 'Telegram botlar & Mini Apps', s3d: 'Auditoriyangiz yashaydigan joyda avtomatlashtirish',
+      s4n: 'Startap → Mahsulot', s4d: "G'oyadan production-gacha to'liq sikl",
+      contactsTitle: 'Aloqa',
+      phoneTitle: 'Telefon',
+      igSub: 'Kuzatib boring'
+    },
+    ru: {
+      name: 'Одилбеков Абдурахмон',
+      tagline: 'Превращаю идеи в продукты, которые работают и продают.',
+      yearsLabel: 'года опыта',
+      projectsLabel: 'проектов',
+      supportLabel: 'поддержка',
+      servicesTitle: 'Услуги',
+      s1n: 'Веб-сайты', s1d: 'Современные корпоративные сайты, которые продают',
+      s2n: 'Мобильные приложения', s2d: 'Быстрые и удобные приложения для iOS и Android',
+      s3n: 'Telegram-боты и Mini Apps', s3d: 'Автоматизация там, где живёт ваша аудитория',
+      s4n: 'Стартап → Продукт', s4d: 'Полный цикл: от идеи до production',
+      contactsTitle: 'Контакты',
+      phoneTitle: 'Телефон',
+      igSub: 'Подписывайтесь'
+    }
+  };
+
+  var btnUz = document.getElementById('btn-uz');
+  var btnRu = document.getElementById('btn-ru');
+
+  function applyLang(lang) {
+    var t = dict[lang] || dict.uz;
+    document.documentElement.lang = lang;
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute('data-i18n');
+      if (t[key] != null) nodes[i].textContent = t[key];
+    }
+    btnUz.classList.toggle('active', lang === 'uz');
+    btnRu.classList.toggle('active', lang === 'ru');
+    btnUz.setAttribute('aria-pressed', String(lang === 'uz'));
+    btnRu.setAttribute('aria-pressed', String(lang === 'ru'));
+    try { localStorage.setItem('oa-lang', lang); } catch (e) {}
+  }
+
+  btnUz.addEventListener('click', function () { applyLang('uz'); });
+  btnRu.addEventListener('click', function () { applyLang('ru'); });
+
+  var saved = null;
+  try { saved = localStorage.getItem('oa-lang'); } catch (e) {}
+  applyLang(saved === 'ru' ? 'ru' : 'uz');
+
+  document.getElementById('year').textContent = String(new Date().getFullYear());
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* terminal intro */
+  var L1 = 'initializing developer profile...';
+  var L2 = 'Odilbekov Abdurahmon ';
+  var term1 = document.getElementById('term1');
+  var term2 = document.getElementById('term2');
+  var onlineEl = document.getElementById('online');
+  var cur1 = document.getElementById('cur1');
+  var cur2 = document.getElementById('cur2');
+  var hero = document.getElementById('hero');
+
+  function showHero(instant) {
+    if (instant) hero.style.transition = 'none';
+    hero.classList.add('visible');
+  }
+
+  if (reduced) {
+    term1.textContent = L1;
+    term2.textContent = L2;
+    onlineEl.textContent = '[ONLINE]';
+    cur1.hidden = true;
+    cur2.hidden = false;
+    showHero(true);
+  } else {
+    var i = 0;
+    var t1 = setInterval(function () {
+      i++;
+      term1.textContent = L1.slice(0, i);
+      if (i >= L1.length) {
+        clearInterval(t1);
+        setTimeout(function () {
+          cur1.hidden = true;
+          cur2.hidden = false;
+          var j = 0;
+          var t2 = setInterval(function () {
+            j++;
+            term2.textContent = L2.slice(0, j);
+            if (j >= L2.length) {
+              clearInterval(t2);
+              setTimeout(function () { onlineEl.textContent = '[ONLINE]'; }, 200);
+              setTimeout(function () { showHero(false); }, 700);
+            }
+          }, 26);
+        }, 400);
+      }
+    }, 24);
+  }
+
+  /* count-up */
+  var cy = document.getElementById('cy');
+  var cp = document.getElementById('cp');
+  var cs = document.getElementById('cs');
+  var countsStarted = false;
+
+  function setCounts(y, p, s) {
+    cy.textContent = y + '+';
+    cp.textContent = p + '+';
+    cs.textContent = s + '/7';
+  }
+
+  function runCounts() {
+    if (countsStarted) return;
+    countsStarted = true;
+    var start = performance.now();
+    var dur = 1200;
+    function tick(now) {
+      var p = Math.min(1, (now - start) / dur);
+      var ease = 1 - Math.pow(1 - p, 3);
+      setCounts(Math.round(YEARS * ease), Math.round(PROJECTS * ease), Math.round(SUPPORT * ease));
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* scroll reveal */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  var proof = document.getElementById('proof');
+
+  if (reduced || !('IntersectionObserver' in window)) {
+    for (var r = 0; r < reveals.length; r++) reveals[r].classList.add('visible');
+    setCounts(YEARS, PROJECTS, SUPPORT);
+  } else {
+    setCounts(0, 0, 0);
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        el.style.transitionDelay = (reveals.indexOf(el) % 4) * 100 + 'ms';
+        el.classList.add('visible');
+        io.unobserve(el);
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
+
+    var io2 = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) {
+        io2.disconnect();
+        runCounts();
+      }
+    }, { threshold: 0.3 });
+    io2.observe(proof);
+  }
+})();
+</script>
+</body>
+</html>
